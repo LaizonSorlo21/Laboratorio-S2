@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Estudiantes</title>
+    <style>
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 10px; }
+        .resaltado { background-color: #d4edda; color: #155724; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Calificaciones de Estudiantes 🎓</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Nota</th>
+                <th>Observación</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each students}}
+            
+            <tr {{#if this.destacado}} class="resaltado" {{/if}}>
+                <td>{{this.name}}</td>
+                <td>{{this.grade}}</td>
+                <td>
+                    {{#if this.destacado}}
+                        ¡Sobresaliente! 🌟
+                    {{else}}
+                        Regular
+                    {{/if}}
+                </td>
+            </tr>
+            
+            {{/each}}
+            </tbody>
+    </table>
+    <br>
+    <a href="/">Volver al inicio</a>
+</body>
+</html>
